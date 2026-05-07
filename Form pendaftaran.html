@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pendaftaran Suryo Agung Running School (SARS). Program latihan Sprint bersama legenda Indonesia.">
+    <title>Suryo Agung Running School</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Oswald:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. BASE STYLE --- */
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+
+        /* --- 2. NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            z-index: 1000;
+            transition: 0.4s;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: #0d47a1;
+            padding: 12px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: #fbc02d; }
+
+        /* --- 3. HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 7, 61, 0.6)),
+                        url('./suryo-agung-running.png') center/cover;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-attachment: fixed;
+        }
+
+        .hero h1 { font-size: clamp(2rem, 8vw, 4.5rem); font-weight: 800; margin-bottom: 10px; }
+        .hero h2 { font-size: clamp(1.2rem, 4vw, 2rem); color: #fbc02d; font-style: italic; margin-bottom: 30px; }
+
+        .btn-primary {
+            padding: 15px 35px;
+            background-color: #fbc02d;
+            color: #0d47a1;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary:hover { background-color: white; transform: translateY(-3px); }
+
+        /* --- 4. FORM STYLE (Disesuaikan) --- */
+        .form-container {
+            max-width: 600px;
+            background: white;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .form-container label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #0d47a1;
+        }
+
+        .form-container input, 
+        .form-container select, 
+        .form-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-container input:focus { border-color: #fbc02d; outline: none; }
+
+        /* --- 5. OTHERS --- */
+        .section { padding: 100px 20px; text-align: center; }
+        footer { background: #0d47a1; color: white; padding: 40px; text-align: center; }
+
+        @media (max-width: 600px) {
+            .form-container { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <a href="belajar 1.html">Home</a>
+        <a href="#program">Program</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#daftar">Daftar</a>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Suryo Agung Running School</h1>
+            <h2>"No Run No Fun"</h2>
+            <a href="#daftar" class="btn-primary">Daftar Sekarang</a>
+        
+        </div>
+    </section>
+
+    <section id="daftar" class="section">
+        <div class="form-container">
+            <h2 style="text-align: center; margin-bottom: 30px;">Formulir Pendaftaran</h2>
+            <form id="regForm">
+
+                <label>KIA:</label>
+                <input type="number" id="KIA" placeholder="Contoh: 12345" required>
+                <label>Nama Lengkap:</label>
+                <input type="text" id="nama" placeholder="Contoh: Budi Santoso" required>
+                
+                <label>Nama Panggilan:</label>
+                <input type="text" id="nama_panggilan" required>
+
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label>Tempat Lahir:</label>
+                        <input type="text" id="tmp_lahir" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Tanggal Lahir:</label>
+                        <input type="date" id="tgl_lahir" onchange="hitungUmur()" required>
+                    </div>
+                </div>
+
+                <label>Umur (Otomatis):</label>
+                <input type="number" id="umur" readonly style="background: #eee;">
+
+                <label>Jenis Kelamin:</label>
+                <select id="gender" required>
+                    <option value="">-- Pilih --</option>
+                    <option>Laki-laki</option>
+                    <option>Perempuan</option>
+                </select>
+
+                <label>Olahraga yang sekarang Diikuti saat ini:</label>
+                <select id="cabang" required>
+                    <option value="">-- Pilih --</option>
+                    <option>Sepak bola</option>
+                    <option>Basket</option>
+                    <option>Renang</option>
+                    <option>Karate</option>
+                    <option>Bola Voli</option>
+                    <option>Bulutangkis</option>
+                    <option>Silat</option>
+                </select>
+
+                <label>Hobi</label>
+                <textarea id="hobi" rows="1" required></textarea>
+
+                <label>Alamat Tinggal:</label>
+                <textarea id="alamat" rows="3" required></textarea>
+
+                <label>No HP / WhatsApp:</label>
+                <input type="tel" id="hp" placeholder="0812xxxx" required>
+
+                <label>Tujuan Mengikuti SARS:</label>
+                <input type="text" id="tujuan" placeholder="Misal: Ingin jadi atlet nasional" required>
+
+                <button type="button" class="btn-primary" style="width: 100%; margin-top: 30px;" onclick="kirimWhatsApp()">Kirim Pendaftaran via WhatsApp</button>
+            </form>
+        </div>
+        
+    </section>
+
+    <footer>
+        © 2026 Suryo Agung Running School. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.onscroll = function() {
+            var nav = document.getElementById('navbar');
+            if (window.pageYOffset > 100) {
+                nav.classList.add("scrolled");
+            } else {
+                nav.classList.remove("scrolled");
+            }
+        };
+
+        // Fungsi Hitung Umur Otomatis
+        function hitungUmur() {
+            let tglLahir = document.getElementById("tgl_lahir").value;
+            if(!tglLahir) return;
+
+            let today = new Date();
+            let birthDate = new Date(tglLahir);
+            let umur = today.getFullYear() - birthDate.getFullYear();
+            let m = today.getMonth() - birthDate.getMonth();
+
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                umur--;
+            }
+            document.getElementById("umur").value = umur;
+        }
+
+        // Fungsi Kirim WA
+        function kirimWhatsApp() {
+            let KIA = document.getElementById("kia").value;
+            let nama = document.getElementById("nama").value;
+            let umur = document.getElementById("umur").value;
+            let cabang = document.getElementById("cabang").value;
+            let hp = document.getElementById("hp").value;
+            let tujuan = document.getElementById("tujuan").value;
+
+            if (!nama || !hp || !cabang) {
+                alert("Harap lengkapi data pendaftaran Anda!");
+                return;
+            }
+
+            let pesan = `*PENDAFTARAN BARU SARS*\n\n` +
+                        `KIA: ${kia}\n` +
+                        `Nama: ${nama}\n` +
+                        `Umur: ${umur} Tahun\n` +
+                        `Cabang: ${cabang}\n` +
+                        `No HP: ${hp}\n` +
+                        `Tujuan: ${tujuan}`;
+
+            let nomorAdmin = "6282210173345";
+            let url = "https://wa.me/" + nomorAdmin + "?text=" + encodeURIComponent(pesan);
+            window.open(url, "_blank");
+        }
+    </script>
+
+</body>
+</html>

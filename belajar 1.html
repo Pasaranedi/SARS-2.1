@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pendaftaran Suryo Agung Running School (SARS). Program latihan Sprint bersama legenda Indonesia.">
+    <title>Suryo Agung Running School</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Oswald:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 1. BASE STYLE --- */
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+            color: #333;
+            background-color: #ffffff;
+        }
+
+        h1, h2, h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+
+        /* --- 2. NAVBAR MODERN --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            z-index: 1000;
+            transition: 0.4s;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: #0d47a1;
+            padding: 12px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: #fbc02d; }
+
+        /* --- 3. HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            /* Pastikan ganti URL di bawah dengan file gambar Anda */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 7, 61, 0.6)),
+                        url('./suryo-agung-running.png') center/cover;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-attachment;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero h2 {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            color: #fbc02d;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            padding: 18px 45px;
+            background-color: #fbc02d;
+            color: #0d47a1;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(251, 192, 45, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: white;
+            transform: translateY(-5px);
+        }
+
+        /* --- 4. STATS --- */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: #0d47a1;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .stat-item h3 { font-size: 2.5rem; margin: 0; color: #fbc02d; }
+
+        /* --- 5. SECTIONS --- */
+        .section { padding: 80px 20px; text-align: center; }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white; padding: 30px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-10px); }
+
+        .icon-circle {
+            width: 60px; height: 60px; background: #e3f2fd;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 25px; margin: 0 auto 15px;
+        }
+
+        /* --- 6. GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px; max-width: 1000px; margin: 0 auto;
+        }
+        .img-box { 
+            position: relative; height: 250px; overflow: hidden; 
+            border-radius: 15px; cursor: pointer;
+        }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .img-box:hover img { transform: scale(1.1); }
+        .img-caption {
+            position: absolute; bottom: 0; width: 100%;
+            background: rgba(13, 71, 161, 0.8); color: white;
+            padding: 10px 0; opacity: 0; transition: 0.3s;
+        }
+        .img-box:hover .img-caption { opacity: 1; }
+
+        /* --- 7. TABLE & LOKASI --- */
+        .jadwal-container { max-width: 800px; margin: 0 auto; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        th, td { padding: 15px; border-bottom: 1px solid #eee; }
+        th { background: #0d47a1; color: white; }
+
+        .lokasi-wrapper {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; max-width: 1100px; margin: 0 auto;
+        }
+        .map-responsive {
+            padding-bottom: 56.25%; position: relative; height: 0;
+            border-radius: 15px; overflow: hidden; margin-top: 15px;
+        }
+        .map-responsive iframe { position: absolute; top:0; left:0; width:100%; height:100%; border:0; }
+
+        footer { background: #0d47a1; color: white; padding: 30px; text-align: center; }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav a { margin: 0 5px; font-size: 11px; }
+            .stats { flex-direction: column; gap: 20px; }
+        }
+        /* --- ANIMASI HERO --- */
+.animate-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#program">Program</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#lokasi">Lokasi</a>
+        <a href="#daftar">Daftar</a>
+    </nav>
+
+   <section id="home" class="hero">
+    <div class="hero-content">
+        <h1 class="animate-up">Suryo Agung Running School</h1>
+        <h2 class="animate-up delay-1">"No Run No Fun"</h2>
+        <p class="animate-up delay-2" style="font-size: 1.1rem; margin-bottom: 2.5rem; opacity: 0.9;">
+            Membentuk atlet berprestasi sejak dini bersama Manusia Tercepat se-Asia Tenggara.
+        </p>
+        <div class="animate-up delay-3">
+            <a href="Form pendaftaran.html" class="btn-primary">Mulai Berlatih Sekarang</a>
+        </div>
+    </div>
+    </section>
+
+   <div class="stats">
+        <div class="stat-item">
+            <h3>15+</h3>
+            <p>Tahun Pengalaman</p>
+        </div>
+        <div class="stat-item">
+            <h3>500+</h3>
+            <p>Alumni Atlet</p>
+        </div>
+        <div class="stat-item">
+            <h3>100+</h3>
+            <p>Medali Emas</p>
+        </div>
+    </div>
+
+    <section id="galeri" class="section">
+        <h2>Eksplorasi Kegiatan</h2>
+        <p>Dokumentasi latihan dan prestasi atlet kami</p>
+        <div class="gallery-grid">
+            <div class="img-box" onclick="this.requestFullscreen()">
+                <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77" alt="Latihan">
+                <div class="img-caption">🔎 Klik untuk Perbesar</div>
+            </div>
+            </div>
+    </section>
+
+    <section id="program" class="section" style="background: #f5f5f5;">
+        <h2>Program Latihan Unggulan</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="icon-circle">🏃</div>
+                <h3>Beginner/Kids Athletics</h3>
+                <p>Lari jarak pendek 100m, 200m, dan 400m dengan teknik ledakan start.</p>
+            </div>
+            <div class="card">
+                <div class="icon-circle">👟</div>
+                <h3>Development</h3>
+                <p>Membangun daya tahan jantung dan stamina marathon.</p>
+            </div>
+            <div class="card">
+                <div class="icon-circle">🏅</div>
+                <h3>For All sports</h3>
+                <p>Melatih koordinasi kecepatan dan kekuatan tolakan maksimal.</p>
+            </div>
+            <div class="card">
+                <div class="icon-circle">🏹</div>
+                <h3>Athletics</h3>
+                <p>Fokus pada kekuatan bahu dan teknik lemparan presisi.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="jadwal" class="section">
+        <h2>Jadwal Latihan SARS Jakarta</h2>
+        <div class="jadwal-container">
+            <table>
+                <thead>
+                    <tr><th>Hari</th><th>Waktu</th><th>Program</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Kamis</td><td>16:00 - 18:00</td><td>Reguler</td></tr>
+                    <tr><td>Minggu</td><td>07:30 - 10:30</td><td>Reguler</td></tr>
+                    <tr><td>Privat</td><td>Perjanian</td><td>Khusus</td></tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section id="jadwal" class="section">
+        <h2>Jadwal Latihan SARS Solo</h2>
+        <div class="jadwal-container">
+            <table>
+                <thead>
+                    <tr><th>Hari</th><th>Waktu</th><th>Program</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Senin</td><td>15:30 - 18:00</td><td>Reguler</td></tr>
+                    <tr><td>Rabu</td><td>15:30 - 18:00</td><td>Reguler</td></tr>
+                    <tr><td>Privat</td><td>Perjanian</td><td>Khusus</td></tr>
+                    
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="lokasi" class="section" style="background: #f5f5f5;">
+        <h2>Lokasi Latihan</h2>
+        <div class="lokasi-wrapper">
+            <div class="lokasi-item">
+                <h3>📍 Stadion PTIK / MADYA</h3>
+                <p>Melawai/senayan, Jakarta Selatan</p>
+                <div class="map-responsive">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2372.97352486744!2d106.80642912699668!3d-6.244603073125125!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f1658d8644dd%3A0x87d3b8a649d41abc!2sStadion%20Olah%20Raga%20PTIK!5e1!3m2!1sid!2sid!4v1776310268016!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    
+                </div>
+            </div>
+            <div class="lokasi-item">
+                <h3>📍 Stadion Sriwedari</h3>
+                <p>Solo, Surakarta</p>
+                <div class="map-responsive">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4732.684837455962!2d110.80901917500276!3d-7.568222592445872!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a168089263e91%3A0x5a38e8bc97da47e8!2sSriwedari%20Stadium!5e1!3m2!1sen!2sid!4v1776323231170!5m2!1sen!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="daftar" class="section">
+        <h2>Pendaftaran</h2>
+        <div style="max-width: 800px; margin: 30px auto;">
+            <p>Silakan isi formulir untuk bergabung bersama kami.</p>
+            <a href="#" class="btn-primary">Buka Formulir Pendaftaran</a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Suryo Agung Running School. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Script untuk Navbar Berubah Warna saat Scroll
+        window.onscroll = function() {
+            var nav = document.getElementById('navbar');
+            if (window.pageYOffset > 100) {
+                nav.classList.add("scrolled");
+            } else {
+                nav.classList.remove("scrolled");
+            }
+        };
+    </script>
+
+</body>
+</html>
